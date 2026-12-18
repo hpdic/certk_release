@@ -1,0 +1,16 @@
+certk
+Copyright 2026 Dongfang Zhao <dzhao@cs.washington.edu>
+
+This product includes software developed by Dongfang Zhao <dzhao@cs.washington.edu>.
+
+src/cuda/baselines/vllm_topk.cu and src/cuda/baselines/vllm_cuda_compat.h are isolated unchanged from vLLM
+(https://github.com/vllm-project/vllm), Copyright contributors to the vLLM project, licensed under the Apache
+License 2.0, so that CertK can be benchmarked against the production vLLM prefill selector without building full vLLM.
+
+src/cuda/mqa_topk_fused.cu compiles against CUTLASS and CuTe headers (https://github.com/NVIDIA/cutlass), Copyright
+NVIDIA CORPORATION & AFFILIATES, licensed under the BSD 3-Clause License, and DeepGEMM headers
+(https://github.com/deepseek-ai/DeepGEMM), licensed under the MIT License, which are installed separately and are
+not distributed in this repository.
+
+patches/deepgemm_sm90_fmul2.patch modifies DeepGEMM (https://github.com/deepseek-ai/DeepGEMM), Copyright DeepSeek,
+licensed under the MIT License, so that DeepGEMM compiles for Hopper GPUs.

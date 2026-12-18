@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026, Dongfang Zhao <dzhao@cs.washington.edu>
+# SPDX-License-Identifier: Apache-2.0
+#
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certk"
+version = "0.1.0"
+description = "Sparse-attention indexing on NVIDIA GPUs by certified key exclusion"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{name = "Dongfang Zhao", email = "dzhao@cs.washington.edu"}]
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["torch>=2.4", "numpy>=1.24"]
+
+keywords = [
+    "sparse attention",
+    "long context",
+    "key-value cache",
+    "top-k selection",
+    "certified exclusion",
+    "GPU",
+    "CUDA",
+    "tensor cores",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/hpdic/certk_release"
+Changelog = "https://github.com/hpdic/certk_release/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+train = ["safetensors", "tokenizers", "pyarrow"]
+vllm = ["vllm==0.33.0"]
+dev = ["pytest>=8", "ruff==0.6.9", "pre-commit>=3.8"]
+
+[project.entry-points."vllm.general_plugins"]
+certk = "certk_vllm:patch_vllm"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["certk", "certk_fast_ops", "serving"]
+packages = ["certk_vllm"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E702", "E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "gpu: needs a CUDA GPU (compute capability 8.0 or newer)",
+    "slow: takes more than a minute",
+]

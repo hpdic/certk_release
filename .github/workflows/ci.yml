@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026, Dongfang Zhao <dzhao@cs.washington.edu>
+# SPDX-License-Identifier: Apache-2.0
+#
+# Lint and CPU checks that need no GPU: the package imports without compiling its CUDA extensions, parameter validation
+# raises the documented errors, and the source distribution bundles the CUDA kernel sources. GPU exactness tests run
+# with `pytest -m gpu` or `python tests/test_certk.py 0` on an Ampere or Hopper GPU.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  cpu-checks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}"}
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch numpy pytest build
+      - run: pytest -m "not gpu" -q
+      - name: source distribution
+        run: |
+          python -m build --sdist --no-isolation --skip-dependency-check
+          tar tzf dist/certk-0.1.0.tar.gz | grep -q src/cuda/certk.cu
+          tar tzf dist/certk-0.1.0.tar.gz | grep -q src/cuda/mqa_topk_fused.cu

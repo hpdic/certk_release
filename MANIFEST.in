@@ -1,0 +1,8 @@
+include LICENSE
+include NOTICE
+include README.md
+include CHANGELOG.md
+include env.sh
+recursive-include src/cuda *.cu *.h
+recursive-include tests *.py
+recursive-include patches *.patch *.md

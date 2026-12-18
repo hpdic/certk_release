@@ -1,0 +1,3 @@
+# Every change needs a review by the maintainer; the exclusion certificate kernels need it most.
+*            @hpdic
+/src/cuda/   @hpdic

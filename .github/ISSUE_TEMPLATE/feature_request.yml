@@ -1,0 +1,13 @@
+name: Feature request
+description: Suggest an adapter, kernel path, or model integration
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Problem or use case
+      description: Which model, serving engine, or hardware path needs support?
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: Proposed interface
+    validations: {required: false}

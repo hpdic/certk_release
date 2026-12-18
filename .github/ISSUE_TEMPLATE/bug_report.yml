@@ -1,0 +1,19 @@
+name: Bug report
+description: A wrong selection result, a crash, or an unexpected slowdown
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: For an exactness problem, include tensor shapes, dtype (FP8 or BF16), envelope rank R or head count H, and k.
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: Reproducing script
+      render: python
+    validations: {required: true}
+  - type: input
+    attributes:
+      label: Versions
+      description: certk, PyTorch, CUDA toolkit/driver, and the GPU model
+    validations: {required: true}
