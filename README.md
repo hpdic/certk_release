@@ -1,4 +1,7 @@
-# CertK: Certified Key Indexing for Sparse Attention
+# CertK: Distributed Certified Indexing for Sharded Sparse Attention in Long-Context Language Models
+
+[![arXiv](https://img.shields.io/badge/arXiv-2612.31652-b31b1b.svg)](https://arxiv.org/abs/2612.31652)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 Sparse attention in models such as DeepSeek-V3.2 and GLM-5.1 runs an indexer over the key cache and keeps the k
 highest-scoring keys for each query. CertK speeds up that selection in two stages.
@@ -131,6 +134,18 @@ python src/train_indexer.py --r 4 --train-books 21,44,55 --val-book 61
 ```bash
 pytest -m "not gpu"            # interfaces and input validation, no GPU needed
 python tests/test_certk.py 0   # exactness of every kernel on GPU 0
+```
+
+## Citation
+
+```bibtex
+@article{zhao2026certk,
+  title   = {CertK: Distributed Certified Indexing for Sharded Sparse Attention in Long-Context Language Models},
+  author  = {Zhao, Dongfang},
+  journal = {arXiv preprint arXiv:2612.31652},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.31652}
+}
 ```
 
 ## License
